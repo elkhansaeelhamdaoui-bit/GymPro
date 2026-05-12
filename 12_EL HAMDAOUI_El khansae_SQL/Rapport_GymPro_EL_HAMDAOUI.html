@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rapport de Projet - GymPro</title>
+    <style>
+        :root {
+            --bg: #f4f7f5;
+            --ink: #1f2933;
+            --muted: #64748b;
+            --green: #00a86b;
+            --dark: #0f172a;
+            --line: #dbe3df;
+            --card: #ffffff;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: var(--bg);
+            color: var(--ink);
+            font-family: Arial, Helvetica, sans-serif;
+            line-height: 1.7;
+        }
+
+        .page {
+            width: 210mm;
+            min-height: 297mm;
+            margin: 24px auto;
+            padding: 28mm 24mm;
+            background: var(--card);
+            box-shadow: 0 18px 45px rgba(15, 23, 42, 0.12);
+        }
+
+        .cover {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            overflow: hidden;
+            color: white;
+            background:
+                linear-gradient(135deg, rgba(15, 23, 42, 0.96), rgba(0, 168, 107, 0.84)),
+                url("https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=1400&q=80") center/cover;
+        }
+
+        .cover::after {
+            content: "";
+            position: absolute;
+            inset: 18mm;
+            border: 1px solid rgba(255, 255, 255, 0.28);
+            pointer-events: none;
+        }
+
+        .cover-content,
+        .cover-footer {
+            position: relative;
+            z-index: 1;
+        }
+
+        .school {
+            display: flex;
+            justify-content: space-between;
+            gap: 20px;
+            color: rgba(255, 255, 255, 0.82);
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 1.4px;
+        }
+
+        .badge {
+            display: inline-block;
+            margin-top: 70px;
+            padding: 8px 16px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.14);
+            border: 1px solid rgba(255, 255, 255, 0.28);
+            font-size: 13px;
+            font-weight: bold;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .cover h1 {
+            margin: 26px 0 10px;
+            font-size: 58px;
+            line-height: 1.05;
+            letter-spacing: -1px;
+        }
+
+        .cover h2 {
+            margin: 0;
+            max-width: 620px;
+            font-size: 24px;
+            font-weight: 400;
+            color: rgba(255, 255, 255, 0.86);
+        }
+
+        .meta {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            margin-top: 52px;
+            max-width: 640px;
+        }
+
+        .meta div {
+            padding: 15px 18px;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.12);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .meta span {
+            display: block;
+            color: rgba(255, 255, 255, 0.62);
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .meta strong {
+            display: block;
+            margin-top: 4px;
+            font-size: 16px;
+        }
+
+        .cover-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: end;
+            color: rgba(255, 255, 255, 0.82);
+            font-size: 14px;
+        }
+
+        h2.section-title {
+            margin: 0 0 18px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid var(--green);
+            color: var(--dark);
+            font-size: 28px;
+        }
+
+        h3 {
+            margin-top: 28px;
+            color: var(--green);
+            font-size: 20px;
+        }
+
+        p {
+            margin: 0 0 13px;
+            text-align: justify;
+        }
+
+        ul {
+            margin: 8px 0 18px 22px;
+            padding: 0;
+        }
+
+        li {
+            margin-bottom: 7px;
+        }
+
+        .toc {
+            margin-top: 24px;
+            border: 1px solid var(--line);
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        .toc div {
+            display: flex;
+            justify-content: space-between;
+            padding: 13px 16px;
+            border-bottom: 1px solid var(--line);
+        }
+
+        .toc div:last-child {
+            border-bottom: 0;
+        }
+
+        .note {
+            margin: 18px 0;
+            padding: 16px 18px;
+            border-left: 5px solid var(--green);
+            background: #eefaf4;
+            border-radius: 8px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 16px 0 22px;
+            font-size: 14px;
+        }
+
+        th,
+        td {
+            padding: 11px 12px;
+            border: 1px solid var(--line);
+            text-align: left;
+        }
+
+        th {
+            background: #ecfdf5;
+            color: var(--dark);
+        }
+
+        code {
+            padding: 2px 6px;
+            border-radius: 5px;
+            background: #edf2f7;
+            color: #0f766e;
+            font-family: Consolas, monospace;
+        }
+
+        .footer-line {
+            margin-top: 40px;
+            padding-top: 12px;
+            border-top: 1px solid var(--line);
+            color: var(--muted);
+            font-size: 12px;
+            text-align: center;
+        }
+
+        @media print {
+            body {
+                background: white;
+            }
+
+            .page {
+                margin: 0;
+                width: auto;
+                min-height: 297mm;
+                box-shadow: none;
+                page-break-after: always;
+            }
+
+            .page:last-child {
+                page-break-after: auto;
+            }
+        }
+    </style>
+</head>
+<body>
+    <section class="page cover">
+        <div class="cover-content">
+            <div class="school">
+                <span>Rapport de Projet</span>
+                <span>1ere Annee Developpement</span>
+            </div>
+
+            <span class="badge">Application Web PHP / MySQL</span>
+            <h1>GymPro</h1>
+            <h2>Application de gestion d'une salle de sport avec XAMPP, PHPMyAdmin, PHP, SQL, HTML, CSS et JavaScript.</h2>
+
+            <div class="meta">
+                <div>
+                    <span>Realise par</span>
+                    <strong>EL HAMDAOUI EL khansae</strong>
+                </div>
+                <div>
+                    <span>Filiere</span>
+                    <strong>DAI1</strong>
+                </div>
+                <div>
+                    <span>Technologies</span>
+                    <strong>PHP, MySQL, HTML, CSS, JS</strong>
+                </div>
+                <div>
+                    <span>Annee</span>
+                    <strong>2025 / 2026</strong>
+                </div>
+            </div>
+        </div>
+
+        <div class="cover-footer">
+            <span>Encadre par : ................................</span>
+            <span>Version finale du projet</span>
+        </div>
+    </section>
+
+    <section class="page">
+        <h2 class="section-title">Remerciements</h2>
+        <p>
+            Je tiens a remercier mon formateur pour son accompagnement, ses conseils et ses explications durant la
+            realisation de ce projet. Je remercie aussi toutes les personnes qui m'ont aide a comprendre les notions
+            de base du developpement web, notamment la creation d'une base de donnees, la connexion avec PHP et
+            l'organisation des pages d'une application.
+        </p>
+        <p>
+            Ce projet m'a permis d'appliquer plusieurs connaissances vues pendant la premiere annee, comme le langage
+            SQL, la programmation PHP, la creation des interfaces avec HTML/CSS et l'ajout d'interactions avec JavaScript.
+        </p>
+
+        <h2 class="section-title">Table des matieres</h2>
+        <div class="toc">
+            <div><span>1. Introduction generale</span><span>03</span></div>
+            <div><span>2. Presentation du projet</span><span>03</span></div>
+            <div><span>3. Objectifs du projet</span><span>04</span></div>
+            <div><span>4. Analyse des besoins</span><span>05</span></div>
+            <div><span>5. Conception de la base de donnees</span><span>06</span></div>
+            <div><span>6. Technologies utilisees</span><span>07</span></div>
+            <div><span>7. Description des interfaces</span><span>08</span></div>
+            <div><span>8. Conclusion</span><span>10</span></div>
+        </div>
+    </section>
+
+    <section class="page">
+        <h2 class="section-title">1. Introduction generale</h2>
+        <p>
+            Aujourd'hui, les applications web sont devenues tres importantes dans la gestion des activites quotidiennes
+            des entreprises et des services. Elles permettent de remplacer les methodes classiques comme les cahiers,
+            les feuilles Excel ou les documents papier par des outils informatiques plus rapides, plus organises et
+            plus faciles a utiliser.
+        </p>
+        <p>
+            Dans ce cadre, j'ai realise une application web nommee <strong>GymPro</strong>. Cette application a pour
+            objectif de faciliter la gestion d'une salle de sport. Elle permet de gerer les membres, les abonnements,
+            les cours collectifs, les seances, les inscriptions et les alertes d'expiration des abonnements.
+        </p>
+        <p>
+            Le projet a ete developpe avec les technologies de base du developpement web : <strong>HTML</strong> pour
+            la structure des pages, <strong>CSS</strong> pour le design, <strong>JavaScript</strong> pour les interactions,
+            <strong>PHP</strong> pour le traitement cote serveur et <strong>MySQL</strong> pour le stockage des donnees.
+            L'environnement utilise est <strong>XAMPP</strong>, avec <strong>phpMyAdmin</strong> pour gerer la base de donnees.
+        </p>
+
+        <h2 class="section-title">2. Presentation du projet</h2>
+        <p>
+            GymPro est une application de gestion destinee aux responsables d'une salle de sport. Elle centralise les
+            informations principales dans une seule interface. Avant l'utilisation d'une application comme GymPro, une
+            salle de sport peut gerer ses membres et ses abonnements manuellement, ce qui peut causer des erreurs,
+            des pertes d'informations ou un manque de suivi.
+        </p>
+        <p>
+            Grace a cette application, l'administrateur peut ajouter un membre, modifier ses informations, creer un
+            abonnement, consulter le planning des seances, inscrire un membre a une seance et verifier les abonnements
+            proches de l'expiration.
+        </p>
+
+        <div class="note">
+            Le projet est realise dans un but pedagogique. Il permet de pratiquer les operations CRUD :
+            creer, afficher, modifier et supprimer des donnees.
+        </div>
+    </section>
+
+    <section class="page">
+        <h2 class="section-title">3. Objectifs du projet</h2>
+        <p>Les objectifs principaux de l'application GymPro sont les suivants :</p>
+        <ul>
+            <li>Centraliser les informations des membres de la salle de sport.</li>
+            <li>Gerer les abonnements mensuels, trimestriels et annuels.</li>
+            <li>Calculer automatiquement la date de fin d'un abonnement.</li>
+            <li>Organiser les cours collectifs et les seances selon les jours de la semaine.</li>
+            <li>Controler les inscriptions pour eviter les doublons et respecter la capacite maximale.</li>
+            <li>Afficher des alertes pour les abonnements expires ou proches de l'expiration.</li>
+            <li>Generer un QR code pour identifier chaque membre.</li>
+            <li>Exporter la liste des membres au format CSV.</li>
+        </ul>
+
+        <h2 class="section-title">4. Analyse des besoins</h2>
+        <h3>Besoins fonctionnels</h3>
+        <table>
+            <thead>
+                <tr>
+                    <th>Module</th>
+                    <th>Description</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Membres</td>
+                    <td>Ajouter, modifier, supprimer, rechercher et filtrer les membres.</td>
+                </tr>
+                <tr>
+                    <td>Abonnements</td>
+                    <td>Creer les abonnements et calculer automatiquement la date de fin.</td>
+                </tr>
+                <tr>
+                    <td>Cours</td>
+                    <td>Gerer les cours collectifs avec coach, description, capacite et couleur.</td>
+                </tr>
+                <tr>
+                    <td>Seances</td>
+                    <td>Planifier les cours par jour, heure, duree et salle.</td>
+                </tr>
+                <tr>
+                    <td>Inscriptions</td>
+                    <td>Inscrire un membre a une seance en verifiant la capacite et les doublons.</td>
+                </tr>
+                <tr>
+                    <td>Alertes</td>
+                    <td>Afficher les membres sans abonnement actif ou avec abonnement bientot expire.</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h3>Besoins non fonctionnels</h3>
+        <ul>
+            <li>L'application doit etre simple a utiliser.</li>
+            <li>L'interface doit etre claire et moderne.</li>
+            <li>Les donnees doivent etre stockees dans une base MySQL.</li>
+            <li>Les formulaires doivent utiliser des requetes preparees pour plus de securite.</li>
+            <li>Le projet doit fonctionner localement avec XAMPP.</li>
+        </ul>
+    </section>
+
+    <section class="page">
+        <h2 class="section-title">5. Conception de la base de donnees</h2>
+        <p>
+            La base de donnees s'appelle <code>gympro</code>. Elle contient cinq tables principales. Chaque table
+            represente une partie importante du projet. Les relations entre les tables permettent de garder les donnees
+            organisees et coherentes.
+        </p>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Table</th>
+                    <th>Role</th>
+                    <th>Champs principaux</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><code>membres</code></td>
+                    <td>Stocker les informations des adherents.</td>
+                    <td>id, nom, prenom, email, telephone, sexe, date_inscription</td>
+                </tr>
+                <tr>
+                    <td><code>abonnements</code></td>
+                    <td>Stocker les abonnements des membres.</td>
+                    <td>id, membre_id, type, date_debut, date_fin, prix</td>
+                </tr>
+                <tr>
+                    <td><code>cours</code></td>
+                    <td>Stocker les cours collectifs disponibles.</td>
+                    <td>id, nom, description, coach, capacite_max, couleur</td>
+                </tr>
+                <tr>
+                    <td><code>seances</code></td>
+                    <td>Stocker les horaires des cours.</td>
+                    <td>id, cours_id, jour, heure_debut, duree, salle</td>
+                </tr>
+                <tr>
+                    <td><code>inscriptions_cours</code></td>
+                    <td>Relier les membres aux seances.</td>
+                    <td>id, membre_id, seance_id, date_inscription</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <p>
+            Les cles etrangeres sont utilisees pour creer les relations. Par exemple, un abonnement appartient a un
+            membre grace au champ <code>membre_id</code>. Une seance appartient a un cours grace au champ <code>cours_id</code>.
+            Cela permet aussi la suppression en cascade, par exemple lorsqu'on supprime un membre, ses abonnements et
+            ses inscriptions sont supprimes automatiquement.
+        </p>
+    </section>
+
+    <section class="page">
+        <h2 class="section-title">6. Technologies utilisees</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>Technologie</th>
+                    <th>Utilisation dans le projet</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>HTML</td>
+                    <td>Creation de la structure des pages et des formulaires.</td>
+                </tr>
+                <tr>
+                    <td>CSS</td>
+                    <td>Mise en forme de l'interface, couleurs, tableaux, boutons et responsive design.</td>
+                </tr>
+                <tr>
+                    <td>JavaScript</td>
+                    <td>Affichage du graphique, generation du QR code et interactions simples.</td>
+                </tr>
+                <tr>
+                    <td>PHP</td>
+                    <td>Traitement des formulaires, connexion a la base et affichage dynamique.</td>
+                </tr>
+                <tr>
+                    <td>MySQL</td>
+                    <td>Stockage des membres, abonnements, cours, seances et inscriptions.</td>
+                </tr>
+                <tr>
+                    <td>XAMPP</td>
+                    <td>Serveur local Apache et MySQL pour tester le projet.</td>
+                </tr>
+                <tr>
+                    <td>phpMyAdmin</td>
+                    <td>Creation, importation et consultation de la base de donnees.</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h2 class="section-title">7. Description des interfaces</h2>
+        <h3>Dashboard</h3>
+        <p>
+            Le dashboard affiche les statistiques principales : nombre de membres, abonnements actifs, cours et
+            inscriptions. Il contient aussi un graphique des revenus par type d'abonnement.
+        </p>
+
+        <h3>Interface membres</h3>
+        <p>
+            Cette page permet d'ajouter un nouveau membre avec son nom, prenom, email, telephone, date de naissance et
+            sexe. Elle permet aussi de rechercher un membre et de filtrer la liste selon le statut de l'abonnement.
+        </p>
+
+        <h3>Interface abonnements</h3>
+        <p>
+            Cette page permet de creer un abonnement pour un membre. Le type choisi determine automatiquement la duree
+            et le prix. Par exemple, un abonnement mensuel dure 30 jours et coute 35 EUR.
+        </p>
+
+        <h3>Planning et inscriptions</h3>
+        <p>
+            Le planning affiche les seances de la semaine du lundi au samedi. La page inscriptions permet de choisir un
+            membre et une seance. Avant l'ajout, le systeme verifie que la seance n'est pas complete et que le membre
+            n'est pas deja inscrit.
+        </p>
+    </section>
+
+    <section class="page">
+        <h2 class="section-title">8. Conclusion</h2>
+        <p>
+            En conclusion, le projet GymPro m'a permis de pratiquer plusieurs competences importantes en developpement
+            web. J'ai appris a organiser un projet PHP, a creer une base de donnees MySQL, a utiliser PDO pour les
+            requetes preparees et a construire une interface claire avec HTML, CSS et JavaScript.
+        </p>
+        <p>
+            Ce projet represente une bonne application pratique pour un etudiant de premiere annee, car il rassemble
+            les notions essentielles : les formulaires, les tableaux, la base de donnees, les relations entre tables,
+            les operations CRUD et la presentation des informations sous forme de dashboard.
+        </p>
+        <p>
+            Comme amelioration future, on peut ajouter une authentification administrateur, un vrai systeme d'envoi
+            d'emails, une gestion des paiements et une version mobile plus avancee.
+        </p>
+
+        <div class="footer-line">
+            Rapport realise pour le projet GymPro - Application de gestion d'une salle de sport.
+        </div>
+    </section>
+</body>
+</html>
